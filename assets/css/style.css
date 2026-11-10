@@ -1,11 +1,17 @@
 :root{
-    --gold:#F2A51A;
-    --brown:#604438;
-    --sage:#DDF1EC;
-    --navy:#385669;
-    --olive:#92A36F;
-    --sand:#F6D6AD;
+    --marine:#38596B;
+    --piscine:#94B6CA;
+    --sable:#F4D38D;
+    --chili:#D64A1C;
+    --melon:#F68B3D;
+    --gold:var(--melon);
+    --brown:var(--marine);
+    --sage:var(--piscine);
+    --navy:var(--marine);
+    --olive:var(--chili);
+    --sand:var(--sable);
     --ivory:#FBF7F1;
+    --editorial-image-height:min(440px, 70vh);
     --corner-large:28px;
     --corner-medium:20px;
 }
@@ -890,7 +896,7 @@ footer h3{
 .summer-edit{
     position:relative;
     display:flex;
-    min-height:560px;
+    min-height:var(--editorial-image-height);
     margin:14px 8px;
     align-items:center;
     justify-content:flex-start;
@@ -970,6 +976,9 @@ footer h3{
     display:flex;
     flex-direction:column;
     gap:clamp(32px, 5vw, 64px);
+    margin:14px 8px;
+    padding-right:0;
+    padding-left:0;
     padding-top:56px;
     padding-bottom:120px;
 }
@@ -991,7 +1000,9 @@ footer h3{
 
 .story-image{
     width:100%;
-    height:clamp(320px, 52vw, 680px);
+    flex:0 0 auto;
+    height:var(--editorial-image-height);
+    min-height:0;
     overflow:hidden;
     border-radius:var(--corner-large);
 }
@@ -1786,7 +1797,7 @@ footer h3{
 .slow-days{
     position:relative;
     display:grid;
-    min-height:580px;
+    min-height:var(--editorial-image-height);
     margin:14px 8px;
     place-items:center;
     padding:100px 24px;
@@ -1920,6 +1931,10 @@ footer{
 }
 
 @media(max-width:760px){
+    :root{
+        --editorial-image-height:min(360px, 60vh);
+    }
+
     .value-strip{
         grid-template-columns:repeat(2, minmax(0, 1fr));
         gap:28px 16px;
@@ -1931,18 +1946,16 @@ footer{
     }
 
     .summer-edit{
-        min-height:500px;
+        min-height:var(--editorial-image-height);
         padding:44px 8%;
     }
 
     .story{
         gap:36px;
+        padding-right:0;
+        padding-left:0;
         padding-top:75px;
         padding-bottom:75px;
-    }
-
-    .story-image{
-        height:460px;
     }
 
     .review-card{
@@ -2014,7 +2027,7 @@ footer{
     }
 
     .slow-days{
-        min-height:480px;
+        min-height:var(--editorial-image-height);
     }
 
     .contact-points{
